@@ -12,6 +12,8 @@ home_assistant/config/www/
 home_assistant/config/custom_components/
 home_assistant/ddclient/
 home_assistant/duckdns/duckdns.env
+home_assistant/roborock/data/
 home_assistant/roborock/config.toml
+home_assistant/roborock/secrets/
 passwd
 secrets.yaml

@@ -314,3 +314,14 @@ Oral-B Genius X
 Philips Sonicare
 - The [Philips Sonicare app](https://play.google.com/store/apps/details?id=com.philips.cdp.ohc.tuscany)
   refuses to start on rooted phones. Therefore stay away from their products!
+
+
+### Vacuum cleaner
+Roborock Saros 20 Sonic
+- [Compatible](https://github.com/Python-roborock/local_roborock_server/issues/217#issuecomment-6504895070) with
+  [local_roborock_server](https://github.com/Python-roborock/local_roborock_server)
+- Wi-Fi: 2.4 GHz only, WPA3 supported
+- Use `start_onboarding.py` for onboarding
+  - The POSIX TZ string corresponding to Europe/Helsinki is `EET-2EEST,M3.5.0/3,M10.5.0/4`
+  - You may have to run the onboarding workflow within the script about 2-4 times times until the vacuum connects,
+    as the script needs several samples of the onboarding process to connect the vacuum to the local server.

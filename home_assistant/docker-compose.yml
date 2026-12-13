@@ -99,10 +99,15 @@ services:
     #   - "${ROBOROCK_SERVER_HTTPS_PORT:-555}:${ROBOROCK_SERVER_HTTPS_PORT:-555}"
     #   - "${ROBOROCK_SERVER_MQTT_TLS_PORT:-8881}:${ROBOROCK_SERVER_MQTT_TLS_PORT:-8881}"
     volumes:
-      - /etc/letsencrypt/live/agx.fi:/data/certs:ro
+      # Mount the whole tree: the files in live/ are relative symlinks into archive/.
+      - /etc/letsencrypt:/etc/letsencrypt:ro
       - ./roborock/config.toml:/app/config.toml:ro
       - ./roborock/data:/data
       - ./roborock/secrets:/run/secrets:ro
+    ports:
+      - "555:555"   # HTTPS
+      - "3478:3478" # TURN
+      - "8881:8881" # MQTT TLS
     healthcheck:
       # Defaults to https for local_tls. Set ROBOROCK_SERVER_HEALTHCHECK_SCHEME=http
       # when listener_mode = "external_tls" (the server speaks plain HTTP behind the proxy).

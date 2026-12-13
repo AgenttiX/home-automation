@@ -1,0 +1,35 @@
+[network]
+stack_fqdn = "api-roborock.agx.fi"
+bind_host = "0.0.0.0"
+https_port = 555
+mqtt_tls_port = 8881
+region = "eu"
+timezone = "Europe/Helsinki"
+
+[broker]
+mode = "embedded"
+host = "127.0.0.1"
+port = 18830
+mosquitto_binary = "mosquitto"
+enable_topic_bridge = true
+
+[storage]
+data_dir = "/data"
+
+[tls]
+mode = "provided"
+base_domain = ""
+email = ""
+cloudflare_token_file = ""
+renew_days_before = 30
+renew_check_seconds = 43200
+acme_server = "zerossl"
+acme_eab_kid = ""
+acme_eab_hmac_key = ""
+acme_eab_kid_file = ""
+acme_eab_hmac_key_file = ""
+cert_file = "/etc/letsencrypt/live/agx.fi/fullchain.pem"
+key_file = "/etc/letsencrypt/live/agx.fi/privkey.pem"
+
+# [admin]
+# This section needs to be created with "uv run roborock-local-server configure" in the local_roborock_server repository.
