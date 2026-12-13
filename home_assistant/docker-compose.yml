@@ -57,8 +57,8 @@ services:
     # This gives the container access to the host network for discovery etc.
     # TODO: test whether this can be disabled without breaking Bluetooth
     network_mode: host
-    labels:
-      - "com.centurylinklabs.watchtower.scope=home-assistant"
+    # labels:
+    #   - "com.centurylinklabs.watchtower.scope=home-assistant"
   mqtt:
     container_name: home_assistant_mqtt
     image: eclipse-mosquitto:latest
@@ -79,8 +79,8 @@ services:
     entrypoint: "/mosquitto/config/docker-entrypoint.sh"
     command: ["/usr/sbin/mosquitto", "-c", "/mosquitto/config/mosquitto.conf"]
     restart: always
-    labels:
-      - "com.centurylinklabs.watchtower.scope=home-assistant"
+    # labels:
+    #   - "com.centurylinklabs.watchtower.scope=home-assistant"
   #nginx:
     #container_name: home_assistant_nginx
     #build: ./nginx
@@ -91,15 +91,35 @@ services:
     #ports:
       #- "80:80"
       #- "443:443"
-  watchtower:
-    container_name: home_assistant_watchtower
-    hostname: watchtower
-    image: containrrr/watchtower:latest
+  roborock-local-server:
+    container_name: roborock-local-server
+    image: ghcr.io/python-roborock/local_roborock_server:latest
+    restart: unless-stopped
+    # ports:
+    #   - "${ROBOROCK_SERVER_HTTPS_PORT:-555}:${ROBOROCK_SERVER_HTTPS_PORT:-555}"
+    #   - "${ROBOROCK_SERVER_MQTT_TLS_PORT:-8881}:${ROBOROCK_SERVER_MQTT_TLS_PORT:-8881}"
     volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - /var/run/docker.sock:/var/run/docker.sock
-    # Run once a week on Sunday at 04:00
-    command: --cleanup --schedule "0 0 4 * * 0" --scope home-assistant
-    labels:
-      - "com.centurylinklabs.watchtower.scope=home-assistant"
-    restart: always
+      - /etc/letsencrypt/live/agx.fi:/data/certs:ro
+      - ./roborock/config.toml:/app/config.toml:ro
+      - ./roborock/data:/data
+      - ./roborock/secrets:/run/secrets:ro
+    healthcheck:
+      # Defaults to https for local_tls. Set ROBOROCK_SERVER_HEALTHCHECK_SCHEME=http
+      # when listener_mode = "external_tls" (the server speaks plain HTTP behind the proxy).
+      test: ["CMD", "curl", "-skf", "${ROBOROCK_SERVER_HEALTHCHECK_SCHEME:-https}://127.0.0.1:${ROBOROCK_SERVER_HTTPS_PORT:-555}/admin"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+#  watchtower:
+#    container_name: home_assistant_watchtower
+#    hostname: watchtower
+#    image: containrrr/watchtower:latest
+#    volumes:
+#      - /etc/localtime:/etc/localtime:ro
+#      - /var/run/docker.sock:/var/run/docker.sock
+#    # Run once a week on Sunday at 04:00
+#    command: --cleanup --schedule "0 0 4 * * 0" --scope home-assistant
+#    labels:
+#      - "com.centurylinklabs.watchtower.scope=home-assistant"
+#    restart: always
