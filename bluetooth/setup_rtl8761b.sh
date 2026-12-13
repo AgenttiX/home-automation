@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
 # Driver/firmware installer for RTL8761B
 # https://linuxreviews.org/Realtek_RTL8761B
